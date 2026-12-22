@@ -317,7 +317,8 @@ The code templates (matplotlib, Plotly, R) use the same order: red, grey, ink, t
 Figtree, from Google Fonts, for everything. Fallback: Arial, then the system sans-serif. Monospace is the system stack (`ui-monospace, SFMono-Regular, Menlo, monospace`); there is no brand mono face.
 
 - Left-aligned. Centre only short labels and hero lines.
-- Sentence case. No all-caps and no letter-spacing in slides and documents.
+- Sentence case everywhere, including labels, table headers, buttons, chips, tags and legends. No all-caps, no small caps (`font-variant: small-caps`) and no added letter-spacing, so no uppercase letter-spaced labels.
+- No eyebrows: no small label above a heading or a card title, on slides, web pages, documents or any other design. The heading carries the meaning on its own. To make a label secondary, use the muted colour or a slightly smaller size, not capitals.
 - Weights: 400 and 700 in slides, documents and figures. The web and apps may also use 600. No 500.
 - Line height 1.5 for body and 1.25 for headings.
 
@@ -436,8 +437,8 @@ Slide components:
 
 - **Card.** White, 2 px `#CCCCCC` border, radius 8 px, padding 24 px, title in bold at body size. One outcome card per slide may take a 3 px ink border.
 - **Callout.** A `#F3F3F3` box, no border, radius 8 px, padding 24 px, text in ink at the body size. Slides do not use the red wash: it disappears on projectors and in print. For a stronger callout use the outcome card's ink border.
-- **Label.** Small, bold, muted, on its own line above its value.
-- **Tag.** Solid ink with white text, or an ink outline; marks a card and sits before its title. For three or more groups use category dots with a legend.
+- **Label.** Small, bold, muted, in sentence case, on its own line above its value. It names a value, as in a form or a key fact; it never sits above a heading or a card title (section 6).
+- **Tag.** Solid ink with white text, or an ink outline, in sentence case. It marks a card from the same line as the card's title, after the title, never on a line above it. For three or more groups use category dots with a legend.
 - **Grade chip.** The grade variant in section 3, at body size.
 - **List.** Numbers only when order matters; otherwise a small red square marker.
 - **Heatmap table.** Cells from the severity, blue or two-sided scale with the label rule for that scale.
@@ -606,7 +607,7 @@ Avoid bounce, elastic and overshoot, rotation, glitch effects, software presets 
 | Captions | White on an ink plate, bottom centre. 54 px or larger (1/20 of the frame's short side). At most 42 characters a line (30 in vertical and square), 2 lines, 20 characters a second. At least 20 frames on screen. An SRT file ships with every video |
 | Lower third | Bottom left, inside title-safe. 1 s in, 4 to 5 s hold, 1 s out. Never over a face or a caption |
 | Title card | Red ground, white logo top left, white bold title |
-| Section card | Full red, white heading, as in slides |
+| Section card | Full red, white heading, as in slides. No label above the heading |
 | End card | On every external video: the AIRI logo and `airisk.mit.edu`, held 3 s |
 | Logo card | A video shorter than 15 s opens on the logo alone for 2 to 3 s |
 | Charts | Colours follow section 4. The title states the finding; a source line sits under the chart |

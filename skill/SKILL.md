@@ -95,7 +95,8 @@ When asked to bring existing work up to the kit, or to check it, follow [CHANGEO
 - Every colour is a token; in CSS use the variables. Artifacts work in light and dark.
 - Red goes on the top-level title (`h1`, slide title, document Title and Heading 1), links, buttons and bars. Lower headings are ink.
 - Links are red and underlined. Focus ring 2 px red.
-- Weights 400 and 700 (600 on the web). Sentence case, left-aligned.
+- Weights 400 and 700 (600 on the web). Sentence case, left-aligned, including labels, table headers, buttons, chips and legends.
+- No eyebrows: no small label above a heading or card title, in any design. No small caps and no uppercase letter-spaced labels (`text-transform: uppercase` with `letter-spacing`, or `font-variant: small-caps`). A muted colour or a slightly smaller size makes a label secondary.
 - Radius 8 px for cards and images, 4 px otherwise. No pill shapes. Borders before shadows.
 - Charts: red is the subject, the finding or more risk; grey is context; blue is a neutral amount. A red scale or a red highlight, not both. No red-to-green, traffic lights or rainbows. The title states the finding; add a source line.
 - Charts in Google or Office tools: set series colours by hex (BRAND.md section 5).
