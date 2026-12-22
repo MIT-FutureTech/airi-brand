@@ -15,6 +15,7 @@ skill/                 the brand kit; also a Claude skill (path-sensitive: don't
   templates/video/     video styles, sample composition and captions (generated); check_video.py and
                        fonts/ are the only hand-kept files in templates/
   logos/initiative/    the AIRI icon + horizontal logo, 4 variants, SVG + PNG
+  logos/logo-temp/     temporary horizontal logo, 4 variants, SVG + PNG
   logos/futuretech/    MIT FutureTech parent logo, 4 variants, SVG (traced from FutureTech's PNG)
 guide/index.html       one-page visual guide (generated); guide/logos and guide/brand.css are symlinks into skill/
 airi-brand-skill.zip   skill/ zipped for Claude.ai upload
@@ -28,7 +29,7 @@ install/               git hooks that keep ~/.claude/skills/airi-brand in sync w
 
 ## Facts that aren't obvious from the files
 
-- **One AIRI logo.** The Index and Repository lockups were retired in October 2026; both products use the Initiative logo.
+- **One AIRI logo.** The Index and Repository lockups were retired in October 2026; both products use the Initiative logo. `skill/logos/logo-temp/` is a temporary version of it, added December 2026: used on request, never the default.
 - **Three reds.** AIRI primary `#A32035`. MIT institutional red `#750014`. FutureTech logo red `#9A2030`, used only inside that logo.
 - **Three files must agree, and one is the source.** Edit `skill/tokens.json`, run `python3 dev/build-kit/build.py` (rewrites brand.css, templates/ and the guide), update BRAND.md and SKILL.md by hand, then run `python3 dev/build-kit/build.py --check`. Never hand-edit a generated file.
 - **The palette (kit 2.0, November 2026).** One red `#A32035` with a fixed ramp and two tints. Two text colours, ink `#1A1A1A` and muted `#666666`; gray `#898A8D` is for graphics only. Four of the greys (muted, rule, border, fill) are Google presets; ink, chart gray and background are not. Red text uses the `link` token and red fills use `primary`, because only `link` changes in dark mode. Data colour has fixed meanings, one job each: red is the subject or more risk, grey is context, ink is a comparison series, and blue `#2171B5` only shades amounts (the blue scale). Eight category colours (palette B, chosen in the November 2026 team review) in a fixed order for any grouping, never red; the seven risk domains take slots 1 to 7 in new work only. A grouping gets colour only when the colour says something: bars that compare groups stay one colour. Status colours; a provisional dark mode.

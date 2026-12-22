@@ -18,6 +18,10 @@ Running `build.py` writes 16 files into `output/initiative/`:
 - `horizontal-on-dark.svg` / `.png`
 - `horizontal-on-red.svg` / `.png`
 
+It also writes a temporary set, four horizontal variants reading "AI Risk /
+Initiative" (8 files), into `output/logo-temp/`. Its first line is moved so the
+"A" lines up with the "I" below it.
+
 ## Sources
 
 - `sources/icon.svg` — the AIRI icon, the single canonical icon for the
@@ -54,6 +58,7 @@ python build.py
 
 Outputs land in `output/` (gitignored). To refresh `skill/logos/initiative/`,
 copy from `output/initiative/` after checking the result visually.
+`output/logo-temp/` goes to `skill/logos/logo-temp/` the same way.
 
 To build another product lockup, add a `("slug", "Line two")` pair to
 `PRODUCTS` at the top of `build.py`.

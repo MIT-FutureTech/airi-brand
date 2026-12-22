@@ -102,6 +102,7 @@ When asked to bring existing work up to the kit, or to check it, follow [CHANGEO
 - Charts in Google or Office tools: set series colours by hex (BRAND.md section 5).
 - Slides: red titles that state the point, full-red section slides, sizes 72, 56, 36, 28, 22 px on a 1920 canvas, gaps of 8, 16, 24 or 48 px, no logo on body slides.
 - Logos: `logos/initiative/`. `logos/futuretech/` is the parent logo, for co-branded work only.
+- `logos/logo-temp/` is a temporary version of the horizontal logo reading "AI Risk Initiative". Use it only when a person asks for it, never as the default. Using these files does not break rule 1; editing the standard logo to match does.
 
 ## Motion and video
 
