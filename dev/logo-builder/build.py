@@ -69,6 +69,12 @@ PRODUCTS = [
     ("initiative", "Initiative"),
 ]
 
+# Temporary set: the same lockup with a shorter first line. Horizontal files
+# only, because the icon carries no text. To retire it, delete this block, its
+# call in main() and skill/logos/logo-temp/.
+TEMPORARY_SLUG = "logo-temp"
+TEMPORARY_LINE1 = "AI Risk"
+
 # Icon geometry landmarks, in sources/icon.svg source units. Hand-catalogued
 # from the path data — the icon is composed of small/medium/large squares.
 ICON_LARGE_SQUARE_SOURCE = 83.36   # side of an L-square
@@ -244,7 +250,18 @@ def build_icon_svg(defs: str, body: str, tight: tuple, fill: str) -> str:
 # Horizontal lockup (icon + two-line text, no divider)
 # -----------------------------------------------------------------------------
 
-def build_horizontal_svg(defs: str, body: str, tight: tuple, fill: str, line2: str = "Initiative") -> str:
+def ink_left(d: str) -> float:
+    """Left edge of the drawn shape, ignoring the font's side bearing."""
+    return parse_path(d).bbox()[0]
+
+
+def build_horizontal_svg(defs: str, body: str, tight: tuple, fill: str, line2: str = "Initiative",
+                         line1: str = LOCKUP_LINE1, align_ink: bool = False) -> str:
+    """
+    align_ink moves line 1 so its drawn left edge meets line 2's. "MIT AI Risk"
+    does not need it (M and I are both upright stems); a line starting with "A"
+    does, or the foot of the A sticks out to the left.
+    """
     min_x, min_y, vb_w, vb_h = tight
 
     icon_target_h = HORIZ_HEIGHT - ICON_MARGIN * 2
@@ -277,10 +294,13 @@ def build_horizontal_svg(defs: str, body: str, tight: tuple, fill: str, line2: s
     line1_y = m_top + cap_height
     line2_y = line1_y + line_spacing
 
-    d1, _ = text_to_path_d(LOCKUP_LINE1, 400, font_size, text_x, line1_y)
+    d1, _ = text_to_path_d(line1, 400, font_size, text_x, line1_y)
     d2, _ = text_to_path_d(line2, 700, font_size, text_x, line2_y)
+    if align_ink:
+        shift = ink_left(d2) - ink_left(d1)
+        d1, _ = text_to_path_d(line1, 400, font_size, text_x + shift, line1_y)
 
-    w1 = text_advance_width(LOCKUP_LINE1, 400, font_size)
+    w1 = text_advance_width(line1, 400, font_size)
     w2 = text_advance_width(line2, 700, font_size)
     # Symmetric right padding of one L-square.
     total_width = text_x + max(w1, w2) + gap
@@ -348,6 +368,11 @@ def horizontal_png_width(svg: str) -> int:
 
 def build_product(slug: str, line2: str, defs: str, body: str, tight: tuple) -> None:
     """Write a full set of icon + horizontal variants for one product."""
+    build_icons(slug, defs, body, tight)
+    build_lockups(slug, line2, defs, body, tight)
+
+
+def build_icons(slug: str, defs: str, body: str, tight: tuple) -> None:
     out_dir = OUTPUT / slug
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -370,13 +395,18 @@ def build_product(slug: str, line2: str, defs: str, body: str, tight: tuple) -> 
                target_width=PNG_ICON_SIZE, target_height=PNG_ICON_SIZE)
     print(f"  {slug}/icon-on-red.svg")
 
+
+def build_lockups(slug: str, line2: str, defs: str, body: str, tight: tuple, **text_options) -> None:
+    out_dir = OUTPUT / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     lockup_variants = {
         "horizontal.svg": BRAND_RED,
         "horizontal-on-light.svg": BRAND_RED,
         "horizontal-on-dark.svg": WHITE,
     }
     for name, fill in lockup_variants.items():
-        svg = build_horizontal_svg(defs, body, tight, fill, line2=line2)
+        svg = build_horizontal_svg(defs, body, tight, fill, line2=line2, **text_options)
         (out_dir / name).write_text(svg)
         render_png(svg, out_dir / name.replace(".svg", ".png"),
                    target_height=PNG_HORIZ_HEIGHT,
@@ -403,6 +433,10 @@ def main() -> None:
     for slug, line2 in PRODUCTS:
         print(f"Building {slug} ({LOCKUP_LINE1} / {line2})...")
         build_product(slug, line2, defs, body, tight)
+
+    print(f"Building {TEMPORARY_SLUG} ({TEMPORARY_LINE1} / Initiative)...")
+    build_lockups(TEMPORARY_SLUG, "Initiative", defs, body, tight,
+                  line1=TEMPORARY_LINE1, align_ink=True)
 
     total = sum(1 for _ in OUTPUT.rglob("*") if _.is_file())
     print(f"\nDone. {total} files in {OUTPUT}")
